@@ -60,7 +60,7 @@ resource "google_dns_record_set" "resend_dmarc" {
   type         = "TXT"
   ttl          = 300
   managed_zone = google_dns_managed_zone.main.name
-  rrdatas      = ["v=DMARC1; p=none;"]
+  rrdatas      = ["v=DMARC1; p=reject; adkim=s; aspf=s"]
 }
 
 resource "google_dns_record_set" "jenkins" {
